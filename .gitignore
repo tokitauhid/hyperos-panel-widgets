@@ -1,0 +1,23 @@
+# Gradle / Kotlin / Android build artifacts
+.gradle/
+.kotlin/
+**/build/
+local.properties
+dist/
+
+# IDE / editor files
+.idea/
+.vscode/
+*.iml
+captures/
+*.swp
+*~
+
+# Signing keys & dumps
+*.jks
+*.keystore
+*.hprof
+
+# OS files
+.DS_Store
+Thumbs.db
