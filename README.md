@@ -1,74 +1,107 @@
 <div align="center">
   <h1>HyperPanel Widgets</h1>
-  <p><em>Add and resize standard third-party Android app widgets on the HyperOS App Vault (-1) panel without rebooting.</em></p>
+  <p><em>Unlock and resize standard third-party Android widgets on the HyperOS App Vault (-1) panel — no reboot required.</em></p>
 
   <p>
-    <img src="https://img.shields.io/badge/Platform-HyperOS%20%2F%20Android%2015+-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="HyperOS / Android 15+" />
-    <img src="https://img.shields.io/badge/Framework-Vector%20%2F%20libxposed%20API%20102-20232A?style=for-the-badge" alt="Vector / libxposed API 102" />
+    <img src="https://img.shields.io/badge/Platform-HyperOS%20%7C%20Android%2015+-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="HyperOS | Android 15+" />
+    <img src="https://img.shields.io/badge/Vector-libxposed%20API%20102-20232A?style=for-the-badge" alt="Vector | libxposed API 102" />
     <img src="https://img.shields.io/badge/Version-v1.1.0-0D84FF?style=for-the-badge" alt="Version v1.1.0" />
-    <img src="https://img.shields.io/badge/License-MIT-4A5568?style=for-the-badge" alt="MIT License" />
+    <img src="https://img.shields.io/badge/License-MIT-007ACC?style=for-the-badge" alt="MIT License" />
   </p>
 </div>
 
 ---
 
-HyperPanel Widgets is a Vector / `libxposed` API 102 module scoped solely to App Vault (`com.miui.personalassistant`). It unlocks normal third-party Android widgets on the swipe-left `-1` panel, launches widget configuration screens automatically when needed, lets scrollable widgets scroll normally, and adds a long-press `Resize` menu option.
+HyperPanel Widgets is a lightweight Vector / `libxposed` API 102 module scoped solely to HyperOS **App Vault** (`com.miui.personalassistant`). It brings standard third-party Android app widgets back to the swipe-left `-1` screen, opens configuration screens automatically when needed, keeps scrollable widgets usable, and adds a native-feeling long-press **Resize** option.
 
 > [!WARNING]
-> **AI-Coded / Vibe-Coded Disclaimer**
+> **Heads up — AI-Assisted Project**
 >
-> This module was AI-coded (vibe-coded) with an AI coding agent by reverse-engineering App Vault (`com.miui.personalassistant`) and testing live on one device (`Redmi 25053RT47C` / `onyx`, CN ROM, HyperOS `OS4.0.4.0.XOLCNXM`, Android 17 / SDK 37, App Vault `25.41.91.00-11202016`).
+> Most of this module was vibe-coded with an AI coding agent after reverse-engineering App Vault on a single test device. It works reliably there, but it hooks obfuscated internal classes and fields (`yf.e`, `f7.f`, `i6.a`, `homepage.shortcut.k`, `picker.util.s`, `utils.e1`) that Xiaomi can rename in any App Vault or HyperOS update.
 >
-> It hooks obfuscated internal App Vault classes and fields (`yf.e`, `f7.f`, `i6.a`, `com.miui.personalassistant.homepage.shortcut.k`, `com.miui.personalassistant.picker.util.s`, and `com.miui.personalassistant.utils.e1`). App Vault updates, Global ROM builds (`com.mi.globalminusscreen`), or other HyperOS versions can change those names and break hooks.
->
-> Review the source code before installing any root or Xposed module. This project is provided as-is with no warranty. Nothing modifies system partitions, so disabling the module and force-stopping `com.miui.personalassistant` reverts everything cleanly.
+> Skim the source before installing any root/Xposed module on your phone. It is shared as-is with no warranty, though it never touches system partitions — disabling the module and force-stopping App Vault reverts everything cleanly.
 
 ---
 
-## Features
+## ✨ Features
 
-- **Third-party widget picker:** Adds an `Android` button inside App Vault's `+` widget picker to browse installed third-party Android widgets (including widgets that require setup on add), with a live `Filter apps...` bar.
-- **Automatic widget configuration:** Launches `WidgetConfigBridgeActivity` automatically when a widget declares a required configuration activity, and removes the widget and its database row if setup is cancelled.
-- **Long-press Resize option:** Adds a `Resize` item to App Vault's native long-press menu for added third-party widgets only. Provides 8 quick size presets (`2x1` through `2x4`, `4x1` through `4x4`) and custom `W` (`1..4`) / `H` (`1..5`) steppers, persisted across App Vault restarts.
-- **Scroll, sizing, and corner handling:** Passes vertical scroll gestures through to scrollable widgets (such as schedule/list widgets), populates `OPTION_APPWIDGET_SIZES` for responsive layouts, and clips corners to match App Vault card radii.
-- **Native widgets untouched:** Built-in MIUI/HyperOS widgets keep their normal picker flow and do not show the `Resize` menu item.
-- **Minimal footprint:** No `system_server` hook, no launcher (`com.miui.home`) hook, no native library, and no launcher icon (`MODULE_SETTINGS` keeps it reachable from Vector Manager). Works under temporary root without rebooting.
+- 🧩 **Third-Party Widget Picker** — Adds an `Android` pill button inside App Vault's `+` picker to browse installed Android widgets (including configurable ones), complete with a live `Filter apps...` bar.
+- ⚙️ **Auto-Configuration & Clean Rollback** — Launches `WidgetConfigBridgeActivity` automatically whenever a widget requires initial setup, and removes both the widget and its database entry if you cancel.
+- 📐 **Long-Press Resize** — Adds a `Resize` option directly inside App Vault's native popup menu for third-party widgets only. Includes 8 quick presets (`2×1`–`2×4`, `4×1`–`4×4`) and custom `W` (`1–4`) / `H` (`1–5`) steppers that persist across restarts.
+- 📜 **Scroll & Layout Fixes** — Passes vertical scroll gestures through to scrollable widgets (such as agenda/list views), supplies `OPTION_APPWIDGET_SIZES` for responsive widgets, and clips corners to match App Vault cards.
+- 🧼 **Minimal Footprint** — No `system_server` hook, no launcher (`com.miui.home`) hook, no native `.so` libraries, and no cluttered app drawer icon (settings remain reachable from Vector Manager via `MODULE_SETTINGS`). Works cleanly under temporary root.
 
 ---
 
-## Tested Environment & Compatibility
+## 🛠️ Tested Environment & Compatibility
 
 | Component | Tested Version |
-| :--- | :--- |
+|---|---|
 | **Device** | Redmi `25053RT47C` (`onyx`) |
 | **ROM** | HyperOS `OS4.0.4.0.XOLCNXM` (CN) |
 | **Android** | Android 17 (SDK 37) |
 | **App Vault** | `com.miui.personalassistant` `25.41.91.00-11202016` (`2541910`) |
 | **Root / Framework** | KernelSU Next (temporary root) + NeoZygisk v2.4 + Vector v2.2 (`3080`, API 102) |
 
-Compatibility with Global ROM App Vault (`com.mi.globalminusscreen`) or older/newer HyperOS versions is untested.
+Compatibility with Global ROM App Vault (`com.mi.globalminusscreen`) or other HyperOS builds is currently untested.
 
 ---
 
-## Getting Started
+## ⚙️ How It Works
+
+App Vault already ships with an `AppWidgetHost` (`z5.c`, host ID `2048`) and `WidgetConfigBridgeActivity`. Stock HyperOS simply hides standard third-party providers from the picker and skips launching configuration on initial add.
+
+```
+┌──────────────────────────────────┐
+│ App Vault (+) Widget Picker      │  Adds "Android" button & live filter bar
+└────────────────┬─────────────────┘
+                 ▼
+┌──────────────────────────────────┐
+│ Local AppWidgetProviderInfo      │  Maps third-party widgets & local previews
+└────────────────┬─────────────────┘
+                 ▼
+┌──────────────────────────────────┐
+│ WidgetHostView / CellLayout      │  Auto-configure, scroll pass-through,
+│                                  │  corner clipping & OPTION_APPWIDGET_SIZES
+└────────────────┬─────────────────┘
+                 ▼
+┌──────────────────────────────────┐
+│ HyperWidgetMenu ("Resize")       │  Presets / steppers → Room DB persistence
+└──────────────────────────────────┘
+```
+
+| File | Responsibility |
+|---|---|
+| [`XposedEntry.kt`](./app/src/main/java/com/tokit/hyperwidgets/XposedEntry.kt) | `libxposed` API 102 entrypoint; installs hooks inside `com.miui.personalassistant` after `PAApplication.onCreate`. |
+| [`PickerHooks.kt`](./app/src/main/java/com/tokit/hyperwidgets/PickerHooks.kt) | Injects the `Android` button and filter bar, merges third-party apps, routes detail pages, and serves local previews via `f7.f.q`. Skips Smart Stack edit mode. |
+| [`WidgetCatalog.kt`](./app/src/main/java/com/tokit/hyperwidgets/WidgetCatalog.kt) | Enumerates non-MIUI, non-hidden `AppWidgetProviderInfo` entries and converts them into App Vault picker models. |
+| [`WidgetPreviewLoader.kt`](./app/src/main/java/com/tokit/hyperwidgets/WidgetPreviewLoader.kt) | Resolves previews via `getWidgetPreview` (API 35+), legacy preview drawables, layout snapshots, or app icons. |
+| [`HostAndConfigureHooks.kt`](./app/src/main/java/com/tokit/hyperwidgets/HostAndConfigureHooks.kt) | Auto-launches `WidgetConfigBridgeActivity`, cleans up cancelled widgets off the main thread, fills cards, sets `OPTION_APPWIDGET_SIZES`, clips corners, and hands scroll gestures to scrollable child views. |
+| [`WidgetResizeHooks.kt`](./app/src/main/java/com/tokit/hyperwidgets/WidgetResizeHooks.kt) | Hooks `HyperWidgetMenu` (`k.a` / `k.d`) to show `Resize` for non-stack third-party cards, displays a floating DayNight overlay, updates host sizing, and triggers `CellLayout.Z` / `CellLayout.V` to reflow and persist to Room DB. |
+| [`ReflectionUtil.kt`](./app/src/main/java/com/tokit/hyperwidgets/ReflectionUtil.kt) | Reflection helpers and `ExceptionMode.PROTECTIVE` hook wrappers. |
+
+> **Why Smart Stack isn't supported:** Widgets that rely on `APPWIDGET_CONFIGURE` (such as account pickers like Google Photos) show "Account not found" when added into Smart Stack. On `com.miui.home` (`801030343`), Smart Stack addition lives inside compiled Flutter Dart AOT (`libapp.so`) and skips `APPWIDGET_CONFIGURE` altogether. Patching Dart AOT and handling GetX rollback is fragile, so this module sticks to the App Vault panel.
+
+---
+
+## 🚀 Getting Started
 
 ### Prerequisites
 
-- Rooted HyperOS device (permanent or temporary root) with Vector or an LSPosed fork supporting `libxposed` API 102.
+- A rooted HyperOS device (permanent or temporary root) running Vector or an LSPosed fork with `libxposed` API 102 support.
 - HyperOS App Vault (`com.miui.personalassistant`).
-- On Android with temporary root, do not reboot after enabling the module; force-stop App Vault instead.
 
-### Option 1: Install via GitHub Releases & Vector Manager
+### Option 1: GitHub Releases & Vector Manager
 
-1. Download `HyperPanelWidgets-v1.1.0.apk` from the [Releases](https://github.com/tokitauhid/hyperos-panel-widgets/releases/tag/v1.1.0) page and install it.
-2. Open Vector Manager, enable **HyperPanel Widgets**.
-3. Set the scope to **App vault (`com.miui.personalassistant`) only**. Do not select System Framework or System Launcher.
-4. Force-stop App Vault (`Settings > Apps > App vault > Force stop`, or via ADB below).
+1. Grab `HyperPanelWidgets-v1.1.0.apk` from the [Releases](https://github.com/tokitauhid/hyperos-panel-widgets/releases/tag/v1.1.0) page and install it.
+2. Open **Vector Manager** and enable **HyperPanel Widgets**.
+3. Set scope to **App vault (`com.miui.personalassistant`) only** — leave System Framework and System Launcher unchecked.
+4. Force-stop App Vault (`Settings → Apps → App vault → Force stop`).
 
-### Option 2: Install & Enable via ADB
+### Option 2: ADB & Vector CLI
 
 ```bash
-# 1. Install the module APK
+# 1. Install the APK
 adb install -r HyperPanelWidgets-v1.1.0.apk
 
 # 2. Enable and scope in Vector (App Vault only, no reboot)
@@ -81,46 +114,17 @@ adb shell "am force-stop com.miui.personalassistant"
 
 ---
 
-## Usage
+## 📖 Usage
 
-- **Add a widget:** Swipe right from Home page 1 to open the `-1` panel, tap `+`, tap the `Android` button at the top-left of the picker, filter if needed, select a widget, and add it to App Vault. If the widget requires setup, its configuration screen opens automatically.
-- **Resize a widget:** Long-press any added third-party widget on the `-1` panel (for list widgets, long-press a non-scrollable header area), tap `Resize`, and choose a quick preset or adjust `W` / `H` and tap `Apply`. Built-in MIUI widgets do not show `Resize`.
-- **Re-apply after reboot (temporary root):** Re-enable temporary root and start Vector as usual, then force-stop `com.miui.personalassistant` if it launched before Vector became active.
+- **Add a widget:** Swipe right from Home page 1 to open the `-1` panel, tap `+`, tap `Android` at the top-left of the picker, pick a widget, and add it to App Vault. Any required setup screen opens automatically.
+- **Resize a widget:** Long-press an added third-party widget on the panel (for list widgets, long-press the header area), tap `Resize`, and pick a preset or adjust `W` / `H` and tap `Apply`. Built-in MIUI widgets never show `Resize`.
+- **After a reboot (temporary root):** Re-enable root and start Vector as usual, then force-stop `com.miui.personalassistant` if it started before Vector was ready.
 
----
-
-## How It Works
-
-App Vault already includes an `AppWidgetHost` (`z5.c`, host ID `2048`) and `WidgetConfigBridgeActivity`, but its picker only serves server-supplied widgets and never launches configuration on initial add.
-
-| File | Responsibility |
-| :--- | :--- |
-| [XposedEntry.kt](./app/src/main/java/com/tokit/hyperwidgets/XposedEntry.kt) | Module entry (`libxposed` API 102); hooks `PAApplication.onCreate` in `com.miui.personalassistant` only. |
-| [PickerHooks.kt](./app/src/main/java/com/tokit/hyperwidgets/PickerHooks.kt) | Adds the `Android` button, merges third-party apps with a live filter bar, routes detail pages, and serves local previews via `f7.f.q`. Skips Smart Stack edit mode. |
-| [WidgetCatalog.kt](./app/src/main/java/com/tokit/hyperwidgets/WidgetCatalog.kt) | Reads installed third-party `AppWidgetProviderInfo` entries (excluding MIUI-native and hidden providers) and maps them into App Vault picker models. |
-| [WidgetPreviewLoader.kt](./app/src/main/java/com/tokit/hyperwidgets/WidgetPreviewLoader.kt) | Loads widget previews via `getWidgetPreview` (API 35+), legacy preview drawables, layout snapshots, or app icons. |
-| [HostAndConfigureHooks.kt](./app/src/main/java/com/tokit/hyperwidgets/HostAndConfigureHooks.kt) | Launches `WidgetConfigBridgeActivity` on add, cleans up cancelled adds off the main thread, fills cards, sets `OPTION_APPWIDGET_SIZES`, clips corners, and passes vertical scroll touches through `BaseWidgetCardView.dispatchTouchEvent`. |
-| [WidgetResizeHooks.kt](./app/src/main/java/com/tokit/hyperwidgets/WidgetResizeHooks.kt) | Hooks `HyperWidgetMenu` (`k.a` and `k.d`) to show `Resize` for non-stack third-party cards, displays a floating DayNight overlay attached to `cardView.rootView`, updates card/host sizing, and calls `CellLayout.Z` / `CellLayout.V` to reflow and persist to Room DB. |
-| [ReflectionUtil.kt](./app/src/main/java/com/tokit/hyperwidgets/ReflectionUtil.kt) | Safe reflection and `ExceptionMode.PROTECTIVE` hook helpers. |
-
-> **Why Smart Stack is not supported:** Third-party widgets that require `APPWIDGET_CONFIGURE` (for example, account pickers like Google Photos) show "Account not found" inside Smart Stack. In `com.miui.home` (`801030343`), Smart Stack addition lives inside compiled Flutter Dart AOT (`libapp.so`) and skips `APPWIDGET_CONFIGURE` completely. Patching Dart AOT and handling cancel rollback inside Flutter GetX state is fragile, so this module intentionally targets the App Vault panel only.
+> **Layout note:** Widgets with dense multi-row layouts (for example, Google Calendar schedule at `4×3` / `3×2` or Breezy Weather at `4×2`) can have tight bottom padding inside standard App Vault cell heights. Outer card corners remain properly clipped.
 
 ---
 
-## Verification Notes
-
-Tested live on `Redmi 25053RT47C` (`OS4.0.4.0.XOLCNXM`, App Vault `2541910`) with zero reboots:
-
-- Built-in widgets stayed intact and did not show `Resize` on long-press.
-- Tested adding widgets from 3 third-party apps (Google Calendar month and scrollable schedule, Breezy Weather with auto-configure, Chrome search bar) with live updates, tapping, and scrolling.
-- Verified `Resize` menu item, floating DayNight overlay, quick preset (`4x4` to `4x3`), custom steppers (`4x3` to `3x2`), and persistence after `am force-stop com.miui.personalassistant`.
-- Verified launcher icon is hidden (`CATEGORY_LAUNCHER` returns no activity; `MODULE_SETTINGS` opens `MainActivity` from Vector Manager).
-
-Known minor quirks: some third-party widgets with dense multi-row layouts (such as Google Calendar schedule at `4x3` or `3x2`, or Breezy Weather at `4x2`) can have tight bottom inner padding inside standard App Vault cell heights.
-
----
-
-## Building from Source
+## 🔨 Building from Source
 
 Requires JDK 21, Android SDK 36, and Gradle 8.13:
 
@@ -131,17 +135,17 @@ cd hyperos-panel-widgets
 # Point Gradle at your local Android SDK
 echo "sdk.dir=/path/to/android-sdk" > local.properties
 
-# Build release APK (signed with your local debug keystore unless configured otherwise)
+# Build the release APK
 JAVA_HOME=/path/to/jdk-21 gradle clean assembleRelease
 ```
 
-The output APK is written to `app/build/outputs/apk/release/app-release.apk`.
+The built APK lands at `app/build/outputs/apk/release/app-release.apk`.
 
 ---
 
-## Uninstall and Revert
+## 🗑️ Uninstallation
 
-No system files or APKs are modified:
+No system files or partitions are modified:
 
 ```bash
 adb shell "su -c '/data/adb/lspd/cli modules disable com.tokit.hyperwidgets'"
@@ -151,6 +155,6 @@ adb shell "am force-stop com.miui.personalassistant"
 
 ---
 
-## License
+## 📄 License
 
-MIT: see [LICENSE](./LICENSE).
+MIT — see [LICENSE](./LICENSE) for details.
