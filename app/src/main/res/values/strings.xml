@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">HyperPanel Widgets</string>
-    <string name="module_description">Add standard Android app widgets to HyperOS swipe-left panel and Smart Stack without rebooting.</string>
+    <string name="module_description">Add and resize standard Android app widgets on the HyperOS swipe-left panel without rebooting.</string>
 </resources>

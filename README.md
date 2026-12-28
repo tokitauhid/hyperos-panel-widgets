@@ -5,7 +5,7 @@
   <p>
     <img src="https://img.shields.io/badge/Platform-HyperOS%20%7C%20Android%2015+-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="HyperOS | Android 15+" />
     <img src="https://img.shields.io/badge/Vector-libxposed%20API%20102-20232A?style=for-the-badge" alt="Vector | libxposed API 102" />
-    <img src="https://img.shields.io/badge/Version-v1.1.0-0D84FF?style=for-the-badge" alt="Version v1.1.0" />
+    <img src="https://img.shields.io/badge/Version-v1.2.0-0D84FF?style=for-the-badge" alt="Version v1.2.0" />
     <img src="https://img.shields.io/badge/License-MIT-007ACC?style=for-the-badge" alt="MIT License" />
   </p>
 </div>
@@ -29,6 +29,7 @@ HyperPanel Widgets is a lightweight Vector / `libxposed` API 102 module scoped s
 - ⚙️ **Auto-Configuration & Clean Rollback** — Launches `WidgetConfigBridgeActivity` automatically whenever a widget requires initial setup, and removes both the widget and its database entry if you cancel.
 - 📐 **Long-Press Resize** — Adds a `Resize` option directly inside App Vault's native popup menu for third-party widgets only. Includes 8 quick presets (`2×1`–`2×4`, `4×1`–`4×4`) and custom `W` (`1–4`) / `H` (`1–5`) steppers that persist across restarts.
 - 📜 **Scroll & Layout Fixes** — Passes vertical scroll gestures through to scrollable widgets (such as agenda/list views), supplies `OPTION_APPWIDGET_SIZES` for responsive widgets, and clips corners to match App Vault cards.
+- 🔄 **Instant Reload Button** — Includes a **Reload App Vault** button in the module GUI (opened from Vector Manager) that runs `am force-stop com.miui.personalassistant` via root without clearing data and reports success/PID status immediately.
 - 🧼 **Minimal Footprint** — No `system_server` hook, no launcher (`com.miui.home`) hook, no native `.so` libraries, and no cluttered app drawer icon (settings remain reachable from Vector Manager via `MODULE_SETTINGS`). Works cleanly under temporary root.
 
 ---
@@ -93,16 +94,16 @@ App Vault already ships with an `AppWidgetHost` (`z5.c`, host ID `2048`) and `Wi
 
 ### Option 1: GitHub Releases & Vector Manager
 
-1. Grab `HyperPanelWidgets-v1.1.0.apk` from the [Releases](https://github.com/tokitauhid/hyperos-panel-widgets/releases/tag/v1.1.0) page and install it.
+1. Grab `HyperPanelWidgets-v1.2.0.apk` from the [Releases](https://github.com/tokitauhid/hyperos-panel-widgets/releases/tag/v1.2.0) page and install it.
 2. Open **Vector Manager** and enable **HyperPanel Widgets**.
 3. Set scope to **App vault (`com.miui.personalassistant`) only** — leave System Framework and System Launcher unchecked.
-4. Force-stop App Vault (`Settings → Apps → App vault → Force stop`).
+4. Open **HyperPanel Widgets** settings from Vector Manager and tap **Reload App Vault** (grant root in KernelSU/Magisk if prompted), or force-stop App Vault manually (`Settings → Apps → App vault → Force stop`).
 
 ### Option 2: ADB & Vector CLI
 
 ```bash
 # 1. Install the APK
-adb install -r HyperPanelWidgets-v1.1.0.apk
+adb install -r HyperPanelWidgets-v1.2.0.apk
 
 # 2. Enable and scope in Vector (App Vault only, no reboot)
 adb shell "su -c '/data/adb/lspd/cli modules enable com.tokit.hyperwidgets'"
